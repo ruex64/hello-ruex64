@@ -1,0 +1,177 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+const imageVariants = {
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+export default function AboutPage() {
+  return (
+    <motion.main
+      className="min-h-screen bg-[#0B0B0C] text-[#F2F5F7] overflow-hidden p-6 md:p-10 lg:p-12"
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+    >
+      <div className="min-h-[calc(100vh-3rem)] md:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-6rem)] flex flex-col lg:flex-row items-stretch gap-6 md:gap-8 lg:gap-12">
+        {/* Left Content - Bordered Container */}
+        <motion.div
+          className="w-full lg:flex-1 border border-[#131416] rounded-lg p-6 md:p-10 lg:p-16 flex flex-col justify-between min-h-[calc(100vh-6rem)] md:min-h-[calc(100vh-8rem)] lg:min-h-[calc(100vh-6rem)]"
+          variants={containerVariants}
+        >
+          <div className="max-w-lg">
+            {/* Title */}
+            <motion.h1
+              className="font-[family-name:var(--font-raleway)] text-4xl md:text-5xl font-bold tracking-tight mb-8"
+              variants={itemVariants}
+            >
+              About Me
+            </motion.h1>
+
+            {/* Description */}
+            <motion.div
+              className="font-[family-name:var(--font-raleway)] text-[#F2F5F7]/80 text-base md:text-lg leading-relaxed space-y-4"
+              variants={itemVariants}
+            >
+              <p>
+                I am Rudraksh Mahajan, a frontend developer who builds{" "}
+                <span className="text-[#F25912]">
+                  clean, production-ready interfaces.
+                </span>{" "}
+                I turn rough ideas into clear layouts, then sweat the details
+                that decide whether a page feels effortless:{" "}
+                <span className="text-[#F25912]">
+                  typography, spacing, loading, and error states.
+                </span>{" "}
+                I work on landing pages, marketing sites, and web apps,
+                including a booking platform and a lead-focused site built to
+                handle real traffic. I care about{" "}
+                <span className="text-[#F25912]">
+                  flow, copy, and responsiveness.
+                </span>{" "}
+                Outside work I tinker with coffee, cameras, and small side
+                projects, which sharpens my sense of mood and storytelling. Now
+                I want projects where I can{" "}
+                <span className="text-[#F25912]">ship fast</span>, learn fast,
+                and help shape the front end.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Navigation */}
+          <motion.div
+            className="flex items-center justify-between mt-12 pt-8"
+            variants={itemVariants}
+          >
+            <Link
+              href="/"
+              className="flex flex-col items-start gap-1 group cursor-pointer"
+            >
+              <span className="font-[family-name:var(--font-raleway)] text-[#F2F5F7]/80 group-hover:text-[#F2F5F7] transition-colors">
+                Home
+              </span>
+              <motion.div
+                className="text-[#F25912]"
+                whileHover={{ x: -4 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </motion.div>
+            </Link>
+
+            <Link
+              href="/experience"
+              className="flex flex-col items-start gap-1 group cursor-pointer"
+            >
+              <span className="font-[family-name:var(--font-raleway)] text-[#F2F5F7]/80 group-hover:text-[#F2F5F7] transition-colors">
+                Experience
+              </span>
+              <motion.div
+                className="text-[#F25912]"
+                whileHover={{ x: 4 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ArrowRight className="w-5 h-5" />
+              </motion.div>
+            </Link>
+          </motion.div>
+
+          {/* Footer */}
+          <motion.p
+            className="mt-8 font-[family-name:var(--font-raleway)] text-[#F2F5F7]/40 text-xs"
+            variants={itemVariants}
+          >
+            Designed and developed by{" "}
+            <span className="text-[#F25912]">@ruex64</span>
+          </motion.p>
+        </motion.div>
+
+        {/* Right Content - Character Image (hidden on mobile) */}
+        <motion.div
+          className="hidden lg:flex flex-1 items-center justify-center"
+          variants={imageVariants}
+        >
+          <div className="relative">
+            {/* Ruex64 label */}
+            <motion.span
+              className="absolute -top-8 left-0 font-['Sansita_One'] italic text-xl md:text-2xl z-10"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.5 }}
+            >
+              <span className="text-[#F2F5F7]">Rue</span>
+              <span className="text-[#F25912]">X</span>
+              <span className="text-[#F2F5F7]">64</span>
+            </motion.span>
+
+            {/* Character image */}
+            <div className="w-64 h-80 md:w-80 md:h-96 lg:w-[400px] lg:h-[520px] relative">
+              <Image
+                src="/character.png"
+                alt="Ruex64 Character"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </motion.main>
+  );
+}
